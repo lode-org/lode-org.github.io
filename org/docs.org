@@ -50,6 +50,6 @@ hand.
 
 #+begin_export html
 <footer>
-  <p><a href="index.html">LODE</a> · <a href="ecosystem.html">Ecosystem</a></p>
+  <p><a href="index.html">LODE</a> :: <a href="ecosystem.html">Ecosystem</a></p>
 </footer>
 #+end_export

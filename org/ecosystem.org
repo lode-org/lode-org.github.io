@@ -58,6 +58,6 @@
 
 #+begin_export html
 <footer>
-  <p><a href="index.html">LODE</a> · <a href="docs.html">Docs</a></p>
+  <p><a href="index.html">LODE</a> :: <a href="docs.html">Docs</a></p>
 </footer>
 #+end_export
