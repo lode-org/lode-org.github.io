@@ -1,0 +1,63 @@
+#+title: Ecosystem
+#+options: toc:nil num:nil html-style:nil html-scripts:nil title:nil ^:nil
+#+language: en
+#+html_doctype: html5
+#+html_head: <meta name="viewport" content="width=device-width, initial-scale=1" />
+#+html_head: <meta name="description" content="LODE ecosystem: readcon-core, readcon-db, minimage, amsel, ChemGP." />
+#+html_head: <link rel="icon" href="assets/lode-mark.svg" type="image/svg+xml" />
+#+html_head: <link rel="stylesheet" href="css/site.css" />
+#+html_head: <link rel="preconnect" href="https://fonts.googleapis.com" />
+#+html_head: <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+
+#+begin_export html
+<a class="skip" href="#main">Skip to content</a>
+<nav class="top" aria-label="LODE">
+  <a class="brand" href="index.html">LODE</a>
+  <a href="docs.html">Docs</a>
+  <a href="ecosystem.html">Ecosystem</a>
+  <a href="https://github.com/lode-org">GitHub</a>
+</nav>
+<div class="rule" aria-hidden="true"></div>
+<p class="kicker">Catalog</p>
+<h1 class="wordmark">Ecosystem</h1>
+<p class="lede">Each crate is one job. Docs live on that crate. This page is the registry.</p>
+#+end_export
+
+* I/O and corpora
+:PROPERTIES:
+:CUSTOM_ID: main
+:END:
+
+- [[https://github.com/lode-org/readcon-core][readcon-core]] :: Versioned CON reader and writer. Shared =rkr_*= ABI
+  for Rust, C, C++, Python, Julia, and Fortran.
+  [[https://lode-org.github.io/readcon-core/][docs]]
+- [[https://github.com/lode-org/readcon-db][readcon-db]] :: Mmap CON and convel corpus. LMDB via Heed, xxHash3
+  match. Companion to readcon-core.
+  [[https://lode-org.github.io/readcon-db/][docs]]
+
+* Periodic cells
+
+- [[https://github.com/lode-org/minimage][minimage]] :: Minimum-image convention on a general parallelepiped.
+  LAMMPS bounds plus tilts, CON, ASE, and vesin constructors.
+  Fractional wrap, batched pair distances, vesin image-pair reduction.
+  linkcell and d-SEAMS call it instead of owning a second H.
+  [[https://lode-org.github.io/minimage/][docs]]
+
+* Kinetics
+
+- [[https://github.com/lode-org/amsel][amsel]] :: Absorbing Markov selector. FPTA and MRM kernels for
+  superbasin exit distributions, with a C / C++ / Fortran waist.
+- [[https://github.com/lode-org/ChemGP][ChemGP]] :: Chemically motivated Gaussian processes.
+
+* Consumers outside the org
+
+- [[https://github.com/d-SEAMS/linkcell][linkcell]] :: Periodic linked-cell k-nearest. Re-exports
+  =minimage::Cell= for the wrap.
+- [[https://github.com/d-SEAMS/seams-core][seams-core]] :: d-SEAMS engine. Dump MIC, the ortho batch kernel, and
+  vesin pair reduction go through minimage.
+
+#+begin_export html
+<footer>
+  <p><a href="index.html">LODE</a> · <a href="docs.html">Docs</a></p>
+</footer>
+#+end_export

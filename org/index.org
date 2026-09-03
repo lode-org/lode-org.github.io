@@ -1,0 +1,71 @@
+#+title: LODE
+#+options: toc:nil num:nil html-style:nil html-scripts:nil title:nil ^:nil
+#+language: en
+#+html_doctype: html5
+#+html_head: <meta name="viewport" content="width=device-width, initial-scale=1" />
+#+html_head: <meta name="description" content="LODE: Long-timescale Optimization and Dynamics Engine. Hourglass libraries for rare-event molecular simulation." />
+#+html_head: <link rel="icon" href="assets/lode-mark.svg" type="image/svg+xml" />
+#+html_head: <link rel="stylesheet" href="css/site.css" />
+#+html_head: <link rel="preconnect" href="https://fonts.googleapis.com" />
+#+html_head: <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+
+#+begin_export html
+<a class="skip" href="#main">Skip to content</a>
+<nav class="top" aria-label="LODE">
+  <a class="brand" href="index.html">LODE</a>
+  <a href="docs.html">Docs</a>
+  <a href="ecosystem.html">Ecosystem</a>
+  <a href="https://github.com/lode-org">GitHub</a>
+</nav>
+<div class="rule" aria-hidden="true"></div>
+<p class="kicker">Long-timescale Optimization and Dynamics Engine</p>
+<div class="mast">
+  <img class="logo" src="assets/lode-mark.svg" width="72" height="72" alt="" />
+  <div>
+    <h1 class="wordmark">LODE</h1>
+    <p class="lede">Hourglass libraries for rare-event molecular simulation: a Rust core, a C ABI waist, and C++, Python, and Fortran on the other side.</p>
+  </div>
+</div>
+<p class="cta">
+  <a href="docs.html">Documentation</a>
+  <a href="ecosystem.html">Ecosystem</a>
+  <a href="https://github.com/lode-org">Source</a>
+</p>
+#+end_export
+
+* Shared waist, many languages
+:PROPERTIES:
+:CUSTOM_ID: main
+:END:
+
+Each LODE crate is one job. The implementation is Rust. The published
+contract is a C ABI. Typed headers and language bindings sit on top of
+that waist, so a Meson wrap, a CMake =find_package=, and =cargo add=
+see the same numbers.
+
+* Start here
+
+- *New to the stack?* [[file:docs.org][Docs hub]] lists every package site.
+- *Which crate?* [[file:ecosystem.org][Ecosystem]] is the catalog: CON I/O, the
+  CON corpus, the minimum-image wrap, and kinetic Monte Carlo kernels.
+- *Periodic cells?* [[https://lode-org.github.io/minimage/][minimage]] is the shared H-lattice
+  minimum-image convention used by linkcell and d-SEAMS.
+
+* Hourglass
+
+#+begin_src text
+  Rust core
+      |
+   C ABI  (rkr_*, mi_*, ...)
+      |
+  C++  Python  Fortran
+#+end_src
+
+The same shape as AiiDA's split between the engine and the plugin
+docs: one org landing, one docs hub, one page per package.
+
+#+begin_export html
+<footer>
+  <p>MIT unless a package says otherwise. Org source under <code>org/</code>; HTML is the ox-html export.</p>
+</footer>
+#+end_export

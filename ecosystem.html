@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Ecosystem</title>
+<meta name="generator" content="Org Mode" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="LODE ecosystem: readcon-core, readcon-db, minimage, amsel, ChemGP." />
+<link rel="icon" href="assets/lode-mark.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="css/site.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+<div id="content" class="content">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="top" aria-label="LODE">
+  <a class="brand" href="index.html">LODE</a>
+  <a href="docs.html">Docs</a>
+  <a href="ecosystem.html">Ecosystem</a>
+  <a href="https://github.com/lode-org">GitHub</a>
+</nav>
+<div class="rule" aria-hidden="true"></div>
+<p class="kicker">Catalog</p>
+<h1 class="wordmark">Ecosystem</h1>
+<p class="lede">Each crate is one job. Docs live on that crate. This page is the registry.</p>
+<section id="outline-container-main" class="outline-2">
+<h2 id="main">I/O and corpora</h2>
+<div class="outline-text-2" id="text-main">
+<dl class="org-dl">
+<dt><a href="https://github.com/lode-org/readcon-core">readcon-core</a></dt><dd>Versioned CON reader and writer. Shared <code>rkr_*</code> ABI
+for Rust, C, C++, Python, Julia, and Fortran.
+<a href="https://lode-org.github.io/readcon-core/">docs</a></dd>
+<dt><a href="https://github.com/lode-org/readcon-db">readcon-db</a></dt><dd>Mmap CON and convel corpus. LMDB via Heed, xxHash3
+match. Companion to readcon-core.
+<a href="https://lode-org.github.io/readcon-db/">docs</a></dd>
+</dl>
+</div>
+</section>
+<section id="outline-container-org3306c41" class="outline-2">
+<h2 id="org3306c41">Periodic cells</h2>
+<div class="outline-text-2" id="text-org3306c41">
+<dl class="org-dl">
+<dt><a href="https://github.com/lode-org/minimage">minimage</a></dt><dd>Minimum-image convention on a general parallelepiped.
+LAMMPS bounds plus tilts, CON, ASE, and vesin constructors.
+Fractional wrap, batched pair distances, vesin image-pair reduction.
+linkcell and d-SEAMS call it instead of owning a second H.
+<a href="https://lode-org.github.io/minimage/">docs</a></dd>
+</dl>
+</div>
+</section>
+<section id="outline-container-org20d8e68" class="outline-2">
+<h2 id="org20d8e68">Kinetics</h2>
+<div class="outline-text-2" id="text-org20d8e68">
+<dl class="org-dl">
+<dt><a href="https://github.com/lode-org/amsel">amsel</a></dt><dd>Absorbing Markov selector. FPTA and MRM kernels for
+superbasin exit distributions, with a C / C++ / Fortran waist.</dd>
+<dt><a href="https://github.com/lode-org/ChemGP">ChemGP</a></dt><dd>Chemically motivated Gaussian processes.</dd>
+</dl>
+</div>
+</section>
+<section id="outline-container-orgc00ad4c" class="outline-2">
+<h2 id="orgc00ad4c">Consumers outside the org</h2>
+<div class="outline-text-2" id="text-orgc00ad4c">
+<dl class="org-dl">
+<dt><a href="https://github.com/d-SEAMS/linkcell">linkcell</a></dt><dd>Periodic linked-cell k-nearest. Re-exports
+<code>minimage::Cell</code> for the wrap.</dd>
+<dt><a href="https://github.com/d-SEAMS/seams-core">seams-core</a></dt><dd>d-SEAMS engine. Dump MIC, the ortho batch kernel, and
+vesin pair reduction go through minimage.</dd>
+</dl>
+
+<footer>
+  <p><a href="index.html">LODE</a> · <a href="docs.html">Docs</a></p>
+</footer>
+</div>
+</section>
+</div>
+</body>
+</html>

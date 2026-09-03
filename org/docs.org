@@ -1,0 +1,55 @@
+#+title: Documentation
+#+options: toc:nil num:nil html-style:nil html-scripts:nil title:nil ^:nil
+#+language: en
+#+html_doctype: html5
+#+html_head: <meta name="viewport" content="width=device-width, initial-scale=1" />
+#+html_head: <meta name="description" content="LODE documentation hub. One docs site per crate." />
+#+html_head: <link rel="icon" href="assets/lode-mark.svg" type="image/svg+xml" />
+#+html_head: <link rel="stylesheet" href="css/site.css" />
+#+html_head: <link rel="preconnect" href="https://fonts.googleapis.com" />
+#+html_head: <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+
+#+begin_export html
+<a class="skip" href="#main">Skip to content</a>
+<nav class="top" aria-label="LODE">
+  <a class="brand" href="index.html">LODE</a>
+  <a href="docs.html">Docs</a>
+  <a href="ecosystem.html">Ecosystem</a>
+  <a href="https://github.com/lode-org">GitHub</a>
+</nav>
+<div class="rule" aria-hidden="true"></div>
+<p class="kicker">Documentation</p>
+<h1 class="wordmark">Docs</h1>
+<p class="lede">Find the docs for the crate you are on. Each site is Diataxis: tutorial, how-to, explanation, reference. Prose is orgmode; HTML is the export.</p>
+#+end_export
+
+* Start here
+:PROPERTIES:
+:CUSTOM_ID: main
+:END:
+
+- [[https://lode-org.github.io/readcon-core/][readcon-core]] :: CON checkpoints. Getting started, tutorial, spec,
+  bindings.
+- [[https://lode-org.github.io/minimage/][minimage]] :: Minimum-image wrap. A wrapped pair, embed C / C++ /
+  Python, MIC and H, C API.
+
+* I/O
+
+- [[https://lode-org.github.io/readcon-db/][readcon-db]] :: Corpus, indexes, campaign topology.
+
+* Kinetics
+
+- [[https://github.com/lode-org/amsel][amsel]] :: Source and crate docs until a Pages tree lands.
+- [[https://github.com/lode-org/ChemGP][ChemGP]] :: Source tree.
+
+* How the pages are written
+
+Org under =docs/orgmode/= or =org/= is the source. =export.el= publishes
+HTML (or RST for the Sphinx trees). Do not edit the generated pages by
+hand.
+
+#+begin_export html
+<footer>
+  <p><a href="index.html">LODE</a> · <a href="ecosystem.html">Ecosystem</a></p>
+</footer>
+#+end_export
