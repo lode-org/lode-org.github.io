@@ -8,6 +8,7 @@
 #+html_head: <link rel="stylesheet" href="css/site.css" />
 #+html_head: <link rel="preconnect" href="https://fonts.googleapis.com" />
 #+html_head: <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+#+html_head: <script defer src="https://antics-api.turtletech.us/antics.js"></script>
 
 #+begin_export html
 <a class="skip" href="#main">Skip to content</a>
