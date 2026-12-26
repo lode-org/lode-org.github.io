@@ -1,4 +1,13 @@
-#+title: LODE
+#+title: LODE libraries for molecular simulation
+#+setupfile: sharing.org
+#+description: Find the LODE libraries for reading atomistic structures, measuring periodic displacements and following rare events in molecular simulations.
+#+html_head: <link rel="canonical" href="https://lode-org.github.io/" />
+#+html_head: <meta property="og:url" content="https://lode-org.github.io/" />
+#+html_head: <meta property="og:title" content="LODE libraries for molecular simulation" />
+#+html_head: <meta property="og:description" content="Find the LODE libraries for reading atomistic structures, measuring periodic displacements and following rare events in molecular simulations." />
+#+html_head: <meta name="twitter:title" content="LODE libraries for molecular simulation" />
+#+html_head: <meta name="twitter:description" content="Find the LODE libraries for reading atomistic structures, measuring periodic displacements and following rare events in molecular simulations." />
+#+html_head: <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"LODE libraries for molecular simulation","url":"https://lode-org.github.io/","description":"Find the LODE libraries for reading atomistic structures, measuring periodic displacements and following rare events in molecular simulations.","image":"https://lode-org.github.io/assets/preview.png"}</script>
 #+options: toc:nil num:nil html-style:nil html-scripts:nil title:nil ^:nil
 #+language: en
 #+html_doctype: html5
@@ -24,7 +33,7 @@
   <img class="logo" src="assets/lode-mark.svg" width="72" height="72" alt="" />
   <div>
     <h1 class="wordmark">LODE</h1>
-    <p class="lede">Hourglass libraries for rare-event molecular simulation: a Rust core, a C ABI waist, and C++, Python, and Fortran on the other side.</p>
+    <p class="lede">Libraries for reading atomistic structures, measuring displacements and finding reaction paths.</p>
   </div>
 </div>
 <p class="cta">
@@ -34,39 +43,39 @@
 </p>
 #+end_export
 
-* Shared waist, many languages
+* From checkpoints to reaction paths
 :PROPERTIES:
 :CUSTOM_ID: main
 :END:
 
-Each LODE crate is one job. The implementation is Rust. The published
-contract is a C ABI. Typed headers and language bindings sit on top of
-that waist, so a Meson wrap, a CMake =find_package=, and =cargo add=
-see the same numbers.
+An eOn calculation writes the positions of the atoms to a CON file.
+[[https://lode-org.github.io/readcon-core/][readcon-core]] reads the file.
+For a molecule we can [[https://github.com/lode-org/readcon-ops][superpose two frames]] before comparing the positions.
+For a crystal we also have to decide which periodic image of each atom to
+use. The [[https://lode-org.github.io/minimage/][minimage tutorial]] starts with two atoms on opposite sides of a cell.
 
-* Start here
+* Working with the libraries
+:PROPERTIES:
+:CUSTOM_ID: languages
+:END:
 
-- *New to the stack?* [[file:docs.org][Docs hub]] lists every package site.
-- *Which crate?* [[file:ecosystem.org][Ecosystem]] is the catalog: CON I/O, the
-  CON corpus, the minimum-image wrap, and kinetic Monte Carlo kernels.
-- *Periodic cells?* [[https://lode-org.github.io/minimage/][minimage]] is the shared H-lattice
-  minimum-image convention used by linkcell and d-SEAMS.
+The [[file:docs.org][manuals]] give examples in the languages each library supports.
+The [[file:ecosystem.org][catalogue]] links to the source.
+For example, a Fortran program can use the C interface to readcon-core
+to read the same CON file as a Python script.
 
-* Hourglass
+* Reading a band
+:PROPERTIES:
+:CUSTOM_ID: projection
+:END:
 
-#+begin_src text
-  Rust core
-      |
-   C ABI  (rkr_*, mi_*, ...)
-      |
-  C++  Python  Fortran
-#+end_src
-
-The same shape as AiiDA's split between the engine and the plugin
-docs: one org landing, one docs hub, one page per package.
+The [[https://rgoswami.me/posts/neb-rmsd-projection/][two RMSDs in an NEB plot]]
+come from fitting each frame to the reactant and the product separately.
+The [[https://scimap.rgoswami.me/#repo=readcon-core][SciMap entry for readcon-core]]
+shows where that reader fits in the calculation.
 
 #+begin_export html
 <footer>
-  <p>MIT unless a package says otherwise. Org source under <code>org/</code>; HTML is the ox-html export.</p>
+  <p>See each repository for its licence and citation information.</p>
 </footer>
 #+end_export

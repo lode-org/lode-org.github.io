@@ -1,4 +1,13 @@
-#+title: Ecosystem
+#+title: LODE software catalogue
+#+setupfile: sharing.org
+#+description: Find the source and language bindings for readcon, minimage, ChemGP and the LODE libraries for atomistic simulations.
+#+html_head: <link rel="canonical" href="https://lode-org.github.io/ecosystem.html" />
+#+html_head: <meta property="og:url" content="https://lode-org.github.io/ecosystem.html" />
+#+html_head: <meta property="og:title" content="LODE software catalogue" />
+#+html_head: <meta property="og:description" content="Find the source and language bindings for readcon, minimage, ChemGP and the LODE libraries for atomistic simulations." />
+#+html_head: <meta name="twitter:title" content="LODE software catalogue" />
+#+html_head: <meta name="twitter:description" content="Find the source and language bindings for readcon, minimage, ChemGP and the LODE libraries for atomistic simulations." />
+#+html_head: <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"LODE software catalogue","url":"https://lode-org.github.io/ecosystem.html","description":"Find the source and language bindings for readcon, minimage, ChemGP and the LODE libraries for atomistic simulations.","image":"https://lode-org.github.io/assets/preview.png","isPartOf":{"@type":"WebSite","name":"LODE","url":"https://lode-org.github.io/"}}</script>
 #+options: toc:nil num:nil html-style:nil html-scripts:nil title:nil ^:nil
 #+language: en
 #+html_doctype: html5
@@ -21,44 +30,51 @@
 <div class="rule" aria-hidden="true"></div>
 <p class="kicker">Catalog</p>
 <h1 class="wordmark">Ecosystem</h1>
-<p class="lede">Each crate is one job. Docs live on that crate. This page is the registry.</p>
+<p class="lede">Source repositories, language bindings and examples from projects that use the libraries.</p>
 #+end_export
 
-* I/O and corpora
+* Reading and comparing structures
 :PROPERTIES:
 :CUSTOM_ID: main
 :END:
 
-- [[https://github.com/lode-org/readcon-core][readcon-core]] :: Versioned CON reader and writer. Shared =rkr_*= ABI
-  for Rust, C, C++, Python, Julia, and Fortran.
-  [[https://lode-org.github.io/readcon-core/][docs]]
-- [[https://github.com/lode-org/readcon-db][readcon-db]] :: Mmap CON and convel corpus. LMDB via Heed, xxHash3
-  match. Companion to readcon-core.
-  [[https://lode-org.github.io/readcon-db/][docs]]
+- [[https://github.com/lode-org/readcon-core][readcon-core]] :: Read and write eOn checkpoints from Rust, C, C++, Python,
+  Julia and Fortran. See the [[https://lode-org.github.io/readcon-core/][file format and bindings]].
+- [[https://github.com/lode-org/readcon-ops][readcon-ops]] :: Compare frames and perform a rigid alignment.
+- [[https://github.com/lode-org/readcon-db][readcon-db]] :: Store CON and convel frames in a memory-mapped database.
+  See the [[https://lode-org.github.io/readcon-db/][database manual]].
 
 * Periodic cells
+:PROPERTIES:
+:CUSTOM_ID: periodic
+:END:
 
-- [[https://github.com/lode-org/minimage][minimage]] :: Minimum-image convention on a general parallelepiped.
-  LAMMPS bounds plus tilts, CON, ASE, and vesin constructors.
-  Fractional wrap, batched pair distances, vesin image-pair reduction.
-  linkcell and d-SEAMS call it instead of owning a second H.
-  [[https://lode-org.github.io/minimage/][docs]]
+- [[https://github.com/lode-org/minimage][minimage]] :: Compute minimum-image displacements in tilted cells.
+  The [[https://lode-org.github.io/minimage/][manual]] covers the cell matrix and the Rust, C, C++ and Python interfaces.
+- [[https://github.com/d-SEAMS/linkcell][linkcell]] and [[https://github.com/d-SEAMS/seams-core][seams-core]] :: The d-SEAMS libraries use minimage for periodic neighbours.
 
-* Kinetics
+* Optimisation and visualisation
+:PROPERTIES:
+:CUSTOM_ID: optimisation
+:END:
 
-- [[https://github.com/lode-org/amsel][amsel]] :: Absorbing Markov selector. FPTA and MRM kernels for
-  superbasin exit distributions, with a C / C++ / Fortran waist.
-- [[https://github.com/lode-org/ChemGP][ChemGP]] :: Chemically motivated Gaussian processes.
+- [[https://github.com/lode-org/ChemGP][ChemGP]] :: Gaussian processes for geometry optimisation and reaction paths.
+  See the [[https://chemgp.rgoswami.me/][ChemGP manual]].
+- [[https://github.com/lode-org/optbench][OptBench]] :: Reference systems for geometry and saddle point searches.
+  See the [[https://lode-org.github.io/optbench/][benchmark suites]].
+- [[https://github.com/lode-org/landfold][landfold]] :: Embed distances between configurations in fewer dimensions.
 
-* Consumers outside the org
+* Reaction rates
+:PROPERTIES:
+:CUSTOM_ID: rates
+:END:
 
-- [[https://github.com/d-SEAMS/linkcell][linkcell]] :: Periodic linked-cell k-nearest. Re-exports
-  =minimage::Cell= for the wrap.
-- [[https://github.com/d-SEAMS/seams-core][seams-core]] :: d-SEAMS engine. Dump MIC, the ortho batch kernel, and
-  vesin pair reduction go through minimage.
+- [[https://github.com/lode-org/rginstanton][rginstanton]] :: Instanton solvers for atom tunnelling.
+  See the [[https://rginstanton.rgoswami.me/][rginstanton manual]].
+- [[https://github.com/lode-org/spectral-instanton][spectral-instanton]] :: Cosine expansions for ring-polymer tunnelling factors.
 
 #+begin_export html
 <footer>
-  <p><a href="index.html">LODE</a> :: <a href="docs.html">Docs</a></p>
+  <p><a href="index.html">LODE</a> / <a href="docs.html">Manuals</a></p>
 </footer>
 #+end_export

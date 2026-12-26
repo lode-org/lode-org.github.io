@@ -25,7 +25,7 @@ jobs:
           test -f ecosystem.html
           test -f docs.html
           mkdir -p _site
-          cp index.html ecosystem.html docs.html _site/
+          cp index.html ecosystem.html docs.html robots.txt sitemap.xml llms.txt _site/
           cp -a org/css _site/css
           cp -a org/assets _site/assets
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
