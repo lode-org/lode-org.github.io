@@ -3,10 +3,26 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Documentation</title>
+<title>LODE documentation</title>
+<meta name="description" content="Choose a manual for reading a CON file, comparing atomic configurations, finding a saddle point or calculating a reaction rate." />
 <meta name="generator" content="Org Mode" />
+<meta property="og:site_name" content="LODE" />
+<meta property="og:type" content="website" />
+<meta property="og:image" content="https://lode-org.github.io/assets/preview.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="LODE libraries for molecular simulation" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://lode-org.github.io/assets/preview.png" />
+<meta name="twitter:image:alt" content="LODE libraries for molecular simulation" />
+<link rel="canonical" href="https://lode-org.github.io/docs.html" />
+<meta property="og:url" content="https://lode-org.github.io/docs.html" />
+<meta property="og:title" content="LODE documentation" />
+<meta property="og:description" content="Choose a manual for reading a CON file, comparing atomic configurations, finding a saddle point or calculating a reaction rate." />
+<meta name="twitter:title" content="LODE documentation" />
+<meta name="twitter:description" content="Choose a manual for reading a CON file, comparing atomic configurations, finding a saddle point or calculating a reaction rate." />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"LODE documentation","url":"https://lode-org.github.io/docs.html","description":"Choose a manual for reading a CON file, comparing atomic configurations, finding a saddle point or calculating a reaction rate.","image":"https://lode-org.github.io/assets/preview.png","isPartOf":{"@type":"WebSite","name":"LODE","url":"https://lode-org.github.io/"}}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="description" content="LODE documentation hub. One docs site per crate." />
 <link rel="icon" href="assets/lode-mark.svg" type="image/svg+xml" />
 <link rel="stylesheet" href="css/site.css" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -25,46 +41,37 @@
 <div class="rule" aria-hidden="true"></div>
 <p class="kicker">Documentation</p>
 <h1 class="wordmark">Docs</h1>
-<p class="lede">Find the docs for the crate you are on. Each site is Diataxis: tutorial, how-to, explanation, reference. Prose is orgmode; HTML is the export.</p>
+<p class="lede">Choose a manual by the quantity you need to calculate.</p>
 <section id="outline-container-main" class="outline-2">
-<h2 id="main">Start here</h2>
+<h2 id="main">Atomic structures</h2>
 <div class="outline-text-2" id="text-main">
 <dl class="org-dl">
-<dt><a href="https://lode-org.github.io/readcon-core/">readcon-core</a></dt><dd>CON checkpoints. Getting started, tutorial, spec,
-bindings.</dd>
-<dt><a href="https://lode-org.github.io/minimage/">minimage</a></dt><dd>Minimum-image wrap. A wrapped pair, embed C / C++ /
-Python, MIC and H, C API.</dd>
+<dt><a href="https://lode-org.github.io/readcon-core/">readcon-core</a></dt><dd>Read and write eOn CON and convel files.</dd>
+<dt><a href="https://github.com/lode-org/readcon-ops">readcon-ops</a></dt><dd>Compare frames and align molecules by rotation and translation.</dd>
+<dt><a href="https://lode-org.github.io/readcon-db/">readcon-db</a></dt><dd>Index a collection of checkpoints and retrieve the original frames.</dd>
+<dt><a href="https://lode-org.github.io/minimage/">minimage</a></dt><dd>Compute displacements in periodic cells. The worked example
+shows why rounding fractional coordinates can give the wrong nearest image.</dd>
 </dl>
 </div>
 </section>
-<section id="outline-container-org7608a8e" class="outline-2">
-<h2 id="org7608a8e">I/O</h2>
-<div class="outline-text-2" id="text-org7608a8e">
+<section id="outline-container-saddles" class="outline-2">
+<h2 id="saddles">Minima and saddle points</h2>
+<div class="outline-text-2" id="text-saddles">
 <dl class="org-dl">
-<dt><a href="https://lode-org.github.io/readcon-db/">readcon-db</a></dt><dd>Corpus, indexes, campaign topology.</dd>
+<dt><a href="https://chemgp.rgoswami.me/">ChemGP</a></dt><dd>Use energies and forces to fit a Gaussian process and locate a saddle point.</dd>
+<dt><a href="https://lode-org.github.io/optbench/">OptBench</a></dt><dd>Run the geometry optimisation and saddle point benchmarks.</dd>
 </dl>
 </div>
 </section>
-<section id="outline-container-org054e97d" class="outline-2">
-<h2 id="org054e97d">Kinetics</h2>
-<div class="outline-text-2" id="text-org054e97d">
+<section id="outline-container-tunnelling" class="outline-2">
+<h2 id="tunnelling">Tunnelling</h2>
+<div class="outline-text-2" id="text-tunnelling">
 <dl class="org-dl">
-<dt><a href="https://github.com/lode-org/amsel">amsel</a></dt><dd>Source and crate docs until a Pages tree lands.</dd>
-<dt><a href="https://github.com/lode-org/ChemGP">ChemGP</a></dt><dd>Source tree.</dd>
+<dt><a href="https://rginstanton.rgoswami.me/">rginstanton</a></dt><dd>Calculate tunnelling paths and reaction rates.</dd>
 </dl>
-</div>
-</section>
-<section id="outline-container-orgf3ee8de" class="outline-2">
-<h2 id="orgf3ee8de">How the pages are written</h2>
-<div class="outline-text-2" id="text-orgf3ee8de">
-<p>
-Org under <code>docs/orgmode/</code> or <code>org/</code> is the source. <code>export.el</code> publishes
-HTML (or RST for the Sphinx trees). Do not edit the generated pages by
-hand.
-</p>
 
 <footer>
-  <p><a href="index.html">LODE</a> :: <a href="ecosystem.html">Ecosystem</a></p>
+  <p><a href="index.html">LODE</a> / <a href="ecosystem.html">Source repositories</a></p>
 </footer>
 </div>
 </section>
