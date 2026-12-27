@@ -1,9 +1,17 @@
-#+title: Documentation
+#+title: LODE documentation
+#+setupfile: sharing.org
+#+description: Choose a manual for reading a CON file, comparing atomic configurations, finding a saddle point or calculating a reaction rate.
+#+html_head: <link rel="canonical" href="https://lode-org.github.io/docs.html" />
+#+html_head: <meta property="og:url" content="https://lode-org.github.io/docs.html" />
+#+html_head: <meta property="og:title" content="LODE documentation" />
+#+html_head: <meta property="og:description" content="Choose a manual for reading a CON file, comparing atomic configurations, finding a saddle point or calculating a reaction rate." />
+#+html_head: <meta name="twitter:title" content="LODE documentation" />
+#+html_head: <meta name="twitter:description" content="Choose a manual for reading a CON file, comparing atomic configurations, finding a saddle point or calculating a reaction rate." />
+#+html_head: <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"LODE documentation","url":"https://lode-org.github.io/docs.html","description":"Choose a manual for reading a CON file, comparing atomic configurations, finding a saddle point or calculating a reaction rate.","image":"https://lode-org.github.io/assets/preview.png","isPartOf":{"@type":"WebSite","name":"LODE","url":"https://lode-org.github.io/"}}</script>
 #+options: toc:nil num:nil html-style:nil html-scripts:nil title:nil ^:nil
 #+language: en
 #+html_doctype: html5
 #+html_head: <meta name="viewport" content="width=device-width, initial-scale=1" />
-#+html_head: <meta name="description" content="LODE documentation hub. One docs site per crate." />
 #+html_head: <link rel="icon" href="assets/lode-mark.svg" type="image/svg+xml" />
 #+html_head: <link rel="stylesheet" href="css/site.css" />
 #+html_head: <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -21,36 +29,37 @@
 <div class="rule" aria-hidden="true"></div>
 <p class="kicker">Documentation</p>
 <h1 class="wordmark">Docs</h1>
-<p class="lede">Find the docs for the crate you are on. Each site is Diataxis: tutorial, how-to, explanation, reference. Prose is orgmode; HTML is the export.</p>
+<p class="lede">Choose a manual by the quantity you need to calculate.</p>
 #+end_export
 
-* Start here
+* Atomic structures
 :PROPERTIES:
 :CUSTOM_ID: main
 :END:
 
-- [[https://lode-org.github.io/readcon-core/][readcon-core]] :: CON checkpoints. Getting started, tutorial, spec,
-  bindings.
-- [[https://lode-org.github.io/minimage/][minimage]] :: Minimum-image wrap. A wrapped pair, embed C / C++ /
-  Python, MIC and H, C API.
+- [[https://lode-org.github.io/readcon-core/][readcon-core]] :: Read and write eOn CON and convel files.
+- [[https://github.com/lode-org/readcon-ops][readcon-ops]] :: Compare frames and align molecules by rotation and translation.
+- [[https://lode-org.github.io/readcon-db/][readcon-db]] :: Index a collection of checkpoints and retrieve the original frames.
+- [[https://lode-org.github.io/minimage/][minimage]] :: Compute displacements in periodic cells. The worked example
+  shows why rounding fractional coordinates can give the wrong nearest image.
 
-* I/O
+* Minima and saddle points
+:PROPERTIES:
+:CUSTOM_ID: saddles
+:END:
 
-- [[https://lode-org.github.io/readcon-db/][readcon-db]] :: Corpus, indexes, campaign topology.
+- [[https://chemgp.rgoswami.me/][ChemGP]] :: Use energies and forces to fit a Gaussian process and locate a saddle point.
+- [[https://lode-org.github.io/optbench/][OptBench]] :: Run the geometry optimisation and saddle point benchmarks.
 
-* Kinetics
+* Tunnelling
+:PROPERTIES:
+:CUSTOM_ID: tunnelling
+:END:
 
-- [[https://github.com/lode-org/amsel][amsel]] :: Source and crate docs until a Pages tree lands.
-- [[https://github.com/lode-org/ChemGP][ChemGP]] :: Source tree.
-
-* How the pages are written
-
-Org under =docs/orgmode/= or =org/= is the source. =export.el= publishes
-HTML (or RST for the Sphinx trees). Do not edit the generated pages by
-hand.
+- [[https://rginstanton.rgoswami.me/][rginstanton]] :: Calculate tunnelling paths and reaction rates.
 
 #+begin_export html
 <footer>
-  <p><a href="index.html">LODE</a> :: <a href="ecosystem.html">Ecosystem</a></p>
+  <p><a href="index.html">LODE</a> / <a href="ecosystem.html">Source repositories</a></p>
 </footer>
 #+end_export

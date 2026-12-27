@@ -3,10 +3,26 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>LODE</title>
+<title>LODE libraries for molecular simulation</title>
+<meta name="description" content="Find the LODE libraries for reading atomistic structures, measuring periodic displacements and following rare events in molecular simulations." />
 <meta name="generator" content="Org Mode" />
+<meta property="og:site_name" content="LODE" />
+<meta property="og:type" content="website" />
+<meta property="og:image" content="https://lode-org.github.io/assets/preview.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="LODE libraries for molecular simulation" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://lode-org.github.io/assets/preview.png" />
+<meta name="twitter:image:alt" content="LODE libraries for molecular simulation" />
+<link rel="canonical" href="https://lode-org.github.io/" />
+<meta property="og:url" content="https://lode-org.github.io/" />
+<meta property="og:title" content="LODE libraries for molecular simulation" />
+<meta property="og:description" content="Find the LODE libraries for reading atomistic structures, measuring periodic displacements and following rare events in molecular simulations." />
+<meta name="twitter:title" content="LODE libraries for molecular simulation" />
+<meta name="twitter:description" content="Find the LODE libraries for reading atomistic structures, measuring periodic displacements and following rare events in molecular simulations." />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"LODE libraries for molecular simulation","url":"https://lode-org.github.io/","description":"Find the LODE libraries for reading atomistic structures, measuring periodic displacements and following rare events in molecular simulations.","image":"https://lode-org.github.io/assets/preview.png"}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="description" content="LODE: Long-timescale Optimization and Dynamics Engine. Hourglass libraries for rare-event molecular simulation." />
 <link rel="icon" href="assets/lode-mark.svg" type="image/svg+xml" />
 <link rel="stylesheet" href="css/site.css" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -28,7 +44,7 @@
   <img class="logo" src="assets/lode-mark.svg" width="72" height="72" alt="" />
   <div>
     <h1 class="wordmark">LODE</h1>
-    <p class="lede">Hourglass libraries for rare-event molecular simulation: a Rust core, a C ABI waist, and C++, Python, and Fortran on the other side.</p>
+    <p class="lede">Libraries for reading atomistic structures, measuring displacements and finding reaction paths.</p>
   </div>
 </div>
 <p class="cta">
@@ -37,47 +53,40 @@
   <a href="https://github.com/lode-org">Source</a>
 </p>
 <section id="outline-container-main" class="outline-2">
-<h2 id="main">Shared waist, many languages</h2>
+<h2 id="main">From checkpoints to reaction paths</h2>
 <div class="outline-text-2" id="text-main">
 <p>
-Each LODE crate is one job. The implementation is Rust. The published
-contract is a C ABI. Typed headers and language bindings sit on top of
-that waist, so a Meson wrap, a CMake <code>find_package</code>, and <code>cargo add</code>
-see the same numbers.
+An eOn calculation writes the positions of the atoms to a CON file.
+<a href="https://lode-org.github.io/readcon-core/">readcon-core</a> reads the file.
+For a molecule we can <a href="https://github.com/lode-org/readcon-ops">superpose two frames</a> before comparing the positions.
+For a crystal we also have to decide which periodic image of each atom to
+use. The <a href="https://lode-org.github.io/minimage/">minimage tutorial</a> starts with two atoms on opposite sides of a cell.
 </p>
 </div>
 </section>
-<section id="outline-container-org15c0845" class="outline-2">
-<h2 id="org15c0845">Start here</h2>
-<div class="outline-text-2" id="text-org15c0845">
-<ul class="org-ul">
-<li><strong>New to the stack?</strong> <a href="docs.html">Docs hub</a> lists every package site.</li>
-<li><strong>Which crate?</strong> <a href="ecosystem.html">Ecosystem</a> is the catalog: CON I/O, the
-CON corpus, the minimum-image wrap, and kinetic Monte Carlo kernels.</li>
-<li><strong>Periodic cells?</strong> <a href="https://lode-org.github.io/minimage/">minimage</a> is the shared H-lattice
-minimum-image convention used by linkcell and d-SEAMS.</li>
-</ul>
+<section id="outline-container-languages" class="outline-2">
+<h2 id="languages">Working with the libraries</h2>
+<div class="outline-text-2" id="text-languages">
+<p>
+The <a href="docs.html">manuals</a> give examples in the languages each library supports.
+The <a href="ecosystem.html">catalogue</a> links to the source.
+For example, a Fortran program can use the C interface to readcon-core
+to read the same CON file as a Python script.
+</p>
 </div>
 </section>
-<section id="outline-container-orgaa75d98" class="outline-2">
-<h2 id="orgaa75d98">Hourglass</h2>
-<div class="outline-text-2" id="text-orgaa75d98">
-<div class="org-src-container">
-<pre class="src src-text"><code>Rust core
-    |
- C ABI  (rkr_*, mi_*, ...)
-    |
-C++  Python  Fortran
-</code></pre>
-</div>
-
+<section id="outline-container-projection" class="outline-2">
+<h2 id="projection">Reading a band</h2>
+<div class="outline-text-2" id="text-projection">
 <p>
-The same shape as AiiDA's split between the engine and the plugin
-docs: one org landing, one docs hub, one page per package.
+The <a href="https://rgoswami.me/posts/neb-rmsd-projection/">two RMSDs in an NEB plot</a>
+come from fitting each frame to the reactant and the product separately.
+The <a href="https://scimap.rgoswami.me/#repo=readcon-core">SciMap entry for readcon-core</a>
+shows where that reader fits in the calculation.
 </p>
 
 <footer>
-  <p>MIT unless a package says otherwise. Org source under <code>org/</code>; HTML is the ox-html export.</p>
+  <p>See each repository for its licence and citation information.</p>
 </footer>
 </div>
 </section>

@@ -1,0 +1,21 @@
+# LODE
+
+> Long-timescale Optimization and Dynamics Engine. Libraries for reading and comparing atomic structures, calculating reaction paths and estimating rates.
+
+## Directory
+
+- [Documentation](https://lode-org.github.io/docs.html) groups manuals by calculation.
+- [Software catalogue](https://lode-org.github.io/ecosystem.html) lists source repositories and language bindings.
+
+## Checkpoints and periodic cells
+
+- [readcon-core](https://lode-org.github.io/readcon-core/) reads and writes eOn checkpoints.
+- [readcon-ops](https://github.com/lode-org/readcon-ops) compares and aligns frames.
+- [readcon-db](https://lode-org.github.io/readcon-db/) stores and retrieves frames.
+- [minimage](https://lode-org.github.io/minimage/) computes periodic displacements.
+
+## Paths and rates
+
+- [ChemGP](https://chemgp.rgoswami.me/) locates minima and saddle points.
+- [OptBench](https://lode-org.github.io/optbench/) provides test systems.
+- [rginstanton](https://rginstanton.rgoswami.me/) computes tunnelling paths and rates.
