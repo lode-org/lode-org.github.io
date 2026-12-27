@@ -12,7 +12,6 @@
 #+language: en
 #+html_doctype: html5
 #+html_head: <meta name="viewport" content="width=device-width, initial-scale=1" />
-#+html_head: <meta name="description" content="LODE ecosystem: readcon-core, readcon-db, minimage, amsel, ChemGP." />
 #+html_head: <link rel="icon" href="assets/lode-mark.svg" type="image/svg+xml" />
 #+html_head: <link rel="stylesheet" href="css/site.css" />
 #+html_head: <link rel="preconnect" href="https://fonts.googleapis.com" />
