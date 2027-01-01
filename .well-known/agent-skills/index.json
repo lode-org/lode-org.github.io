@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "lode-org",
+      "type": "skill-md",
+      "description": "Navigate the LODE organization libraries for reading atomistic structures, periodic displacements, and rare-event optimization.",
+      "url": "https://lode-org.github.io/.well-known/agent-skills/lode-org/SKILL.md",
+      "digest": "sha256:267bdda1ba2eb0d59e773afe178f3b102485057d9d2ad21f5f8bc78097dc3987"
+    }
+  ]
+}
